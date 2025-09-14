@@ -1,0 +1,17 @@
+configuration-as-code
+job-dsl
+git
+github
+workflow-aggregator
+pipeline-stage-view
+docker-plugin
+docker-workflow
+ssh-slaves
+credentials
+plain-credentials
+matrix-auth
+antisamy-markup-formatter
+timestamper
+ansicolor
+JUnit
+pipeline-utility-steps
