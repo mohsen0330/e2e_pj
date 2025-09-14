@@ -1,0 +1,20 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: python-sample
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/mohsen0330/e2e_pj.git    # <-- change to your remote
+    targetRevision: main
+    path: gitops/k8s
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: default
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true

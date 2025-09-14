@@ -138,3 +138,33 @@ docker exec tools sh -c "chmod +x /start_minikube.sh /install_argocd.sh && /star
 EOT
   }
 }
+
+
+# NGINX reverse proxy
+resource "docker_container" "nginx_proxy" {
+  name  = "jenkins-proxy"
+  image = "nginx:alpine"
+  networks_advanced {
+    name = docker_network.cicd.name
+    # optional: set an alias in the docker network
+    aliases = ["jenkins-main"]
+  }
+
+  # Bind our nginx.conf into the container
+  mounts {
+    target = "/etc/nginx/nginx.conf"
+    source = "${path.cwd}/../reverse-proxy/nginx.conf"
+    type   = "bind"
+    #read_only = true
+  }
+
+  # Expose to host on port 80
+  ports {
+    internal = 80
+    external = 80
+  }
+
+  depends_on = [
+    docker_container.jenkins
+  ]
+}
