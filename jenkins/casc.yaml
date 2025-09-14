@@ -15,9 +15,10 @@ jenkins:
           password: "${JENKINS_ADMIN_PASS:-admin123!}"
 unclassified:
   location:
-    url: "http://localhost:8080/"
-tool:
-  git:
-    installations:
-    - name: Default
-      home: "git"
+    url: "http://jenkins-main/"
+  # Optional but recommended when behind reverse proxy:
+  simple-theme-plugin: {}
+  # If you use Strict Crumb Issuer, you may want to allow proxying:
+  # crumbIssuer:
+  #   standard:
+  #     excludeClientIPFromCrumb: true
